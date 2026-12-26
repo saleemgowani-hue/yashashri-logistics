@@ -1103,7 +1103,8 @@ def make_pdf(d):
         p.T(433, y_box + 15, "Other Charges:", 10.7, FB, BLK); p.L(433, y_box + 19, 765, y_box + 19)
         for i, (lab, v) in enumerate(chg):
             bold = FB if lab in ("Total", "Balance") else None
-            p.T(436, y_box + 32 + 14 * i, lab, 10.6, bold, maxw=235); p.T(762, y_box + 32 + 14 * i, v, 10.6, bold, al="r", maxw=85)
+            zs = 12.8 if lab == "Total" else 10.6   # Total bada aur bold
+            p.T(436, y_box + 32 + 14 * i, lab, zs, bold, maxw=235); p.T(762, y_box + 32 + 14 * i, v, zs, bold, al="r", maxw=85)
         p.L(81, y_line, 770, y_line, 1.5, GREY)
         # ---------- shartein + QR ----------
         p.T(81, y_line + 21.5, "Terms & Conditions:", 16, rgb=BLK)
@@ -1219,8 +1220,8 @@ def make_bill_pdf(d, b):
             p.L(81, yt, 770, yt)
             for xv in CX:
                 p.L(xv, y0, xv, yt if xv in (81, 490, 556, 645, 770) else y)
-            p.T(484, y + 15, "Total", f=FB, al="r"); p.T(523, y + 15, qty_total(blines) if len(blines) > 1 else blines[0].get("qty"), 10.4, FB, al="c", maxw=62)
-            p.T(765, y + 15, "₹ " + inr(grand), 11.8, FB, BLK, "r", maxw=117)
+            p.T(484, y + 16, "TOTAL", 14.5, f=FB, al="r"); p.T(523, y + 16, qty_total(blines) if len(blines) > 1 else blines[0].get("qty"), 11.5, FB, al="c", maxw=62)
+            p.T(765, y + 16.5, "Rs. " + inr(grand), 15, FB, BLK, "r", maxw=117)
             y = yt + 16
             for ln in aw:
                 p.T(83, y, ln, 10.6, FB); y += 14
